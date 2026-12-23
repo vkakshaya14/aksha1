@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G0752: Mycelium Caliper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" aria-label="Mycelium Caliper 2D Canvas Game"></canvas>
+
+    <!-- Minimal Top HUD -->
+    <header id="hud-top" class="hud-layer hidden">
+      <div class="hud-group hud-left">
+        <div class="brass-plate stage-plate">
+          <span class="plate-label" id="hud-stage-label">STAGE 1 / 2</span>
+          <span class="plate-title" id="hud-stage-name">Tutorial Grove</span>
+        </div>
+        <div class="brass-plate quota-plate">
+          <span class="plate-label">SORTED</span>
+          <div class="quota-pips" id="hud-quota-pips" aria-label="Sorted parts quota"></div>
+          <span class="plate-value" id="hud-quota-text">0/5</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center">
+        <div class="brass-plate budget-plate" id="hud-budget-plate">
+          <div class="budget-top-row">
+            <span class="plate-label">MOVE BUDGET</span>
+            <span class="refund-preview" id="hud-cycle-steps">CYCLE: 0</span>
+          </div>
+          <div class="budget-main-row">
+            <span class="budget-number" id="hud-moves">22</span>
+            <div class="budget-bar-wrap">
+              <div class="budget-bar-fill" id="hud-moves-bar"></div>
+            </div>
+            <span class="budget-max" id="hud-moves-max">/22</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="brass-plate integrity-plate">
+          <span class="plate-label">INTEGRITY</span>
+          <div class="integrity-pips" id="hud-integrity-pips"></div>
+        </div>
+        <div class="brass-plate score-plate">
+          <span class="plate-label">SCORE</span>
+          <span class="plate-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-actions">
+          <button type="button" id="btn-mute" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">♪</button>
+          <button type="button" id="btn-restart-hud" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bottom Instrument Dock -->
+    <footer id="hud-bottom" class="hud-layer hidden">
+      <div class="dock-inner">
+        <div class="vernier-control" aria-label="Vernier jaw width control">
+          <span class="dock-label">VERNIER JAWS</span>
+          <button type="button" id="btn-jaw-dec" class="step-btn" title="Narrower (Q / [)" aria-label="Narrower jaws">−</button>
+          <div class="jaw-scale" id="jaw-scale"></div>
+          <button type="button" id="btn-jaw-inc" class="step-btn" title="Wider (E / ])" aria-label="Wider jaws">+</button>
+        </div>
+
+        <button type="button" id="btn-action" class="action-lever">
+          <span class="action-label" id="action-label">CLAMP</span>
+          <span class="action-hint">SPACE</span>
+        </button>
+
+        <div class="status-readout">
+          <span class="status-pill" id="hud-status-pill">READY</span>
+          <span class="key-hints">WASD/Arrows Drive · Q/E Jaws · Space Act · R Reset</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Title Screen Overlay -->
+    <section id="overlay-menu" class="overlay">
+      <div class="modal-card title-card">
+        <div class="spec-badge">G0752 · VEHICLE · MEDIUM</div>
+        <h1 class="game-title">Mycelium Caliper</h1>
+        <p class="game-subtitle">
+          Pilot an articulated vernier caliper across subterranean hyphae arrays.
+          Match incoming parts by exact width tolerance under a strict move budget that
+          <strong>refunds steps only on exact matches</strong>—while avoiding dormant spore dead-ends.
+        </p>
+
+        <div class="how-grid">
+          <div class="how-item">
+            <span class="how-key">WASD / Click</span>
+            <span class="how-desc">Drive along hyphae rails (−1 step)</span>
+          </div>
+          <div class="how-item">
+            <span class="how-key">Q·E / 1–5 / Wheel</span>
+            <span class="how-desc">Adjust vernier jaws (−1 step)</span>
+          </div>
+          <div class="how-item">
+            <span class="how-key">Space / Click</span>
+            <span class="how-desc">Clamp exact part &amp; sort to chute</span>
+          </div>
+          <div class="how-item">
+            <span class="how-key">Exact Refund</span>
+            <span class="how-desc">Zero wasted net steps on exact matches</span>
+          </div>
+        </div>
+
+        <div class="menu-buttons">
+          <button type="button" id="btn-play" class="primary-btn">Enter Stage 1</button>
+          <div class="stage-select-row">
+            <button type="button" class="stage-pill-btn" data-stage="0">S1</button>
+            <button type="button" class="stage-pill-btn" data-stage="1">S2</button>
+            <button type="button" class="stage-pill-btn" data-stage="2">S3</button>
+            <button type="button" class="stage-pill-btn" data-stage="3">S4</button>
+            <button type="button" class="stage-pill-btn" data-stage="4">S5</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Clear / Victory / Game Over Overlay -->
+    <section id="overlay-result" class="overlay hidden">
+      <div class="modal-card result-card">
+        <div class="spec-badge" id="result-badge">STAGE COMPLETE</div>
+        <h2 class="result-title" id="result-title">Grove Calibrated</h2>
+        <p class="result-subtitle" id="result-subtitle"></p>
+
+        <div class="stats-grid" id="result-stats"></div>
+
+        <div class="menu-buttons">
+          <button type="button" id="btn-result-primary" class="primary-btn">Enter Stage 2</button>
+          <button type="button" id="btn-result-secondary" class="secondary-btn">Restart Stage</button>
+          <button type="button" id="btn-result-menu" class="ghost-btn">Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brief In-World Tutorial / Phase Toast -->
+    <div id="phase-banner" class="phase-banner hidden" aria-live="polite"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
