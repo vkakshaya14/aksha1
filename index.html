@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>G0752: Mycelium Caliper</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <div id="game-shell">
     <canvas id="game-canvas" aria-label="Mycelium Caliper 2D Canvas Game"></canvas>
@@ -50,8 +52,10 @@
           <span class="plate-value" id="hud-score">0</span>
         </div>
         <div class="hud-actions">
-          <button type="button" id="btn-mute" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">♪</button>
-          <button type="button" id="btn-restart-hud" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+          <button type="button" id="btn-mute" class="icon-btn" title="Toggle Sound (M)"
+            aria-label="Toggle Sound">♪</button>
+          <button type="button" id="btn-restart-hud" class="icon-btn" title="Restart Level (R)"
+            aria-label="Restart Level">↻</button>
         </div>
       </div>
     </header>
@@ -61,9 +65,11 @@
       <div class="dock-inner">
         <div class="vernier-control" aria-label="Vernier jaw width control">
           <span class="dock-label">VERNIER JAWS</span>
-          <button type="button" id="btn-jaw-dec" class="step-btn" title="Narrower (Q / [)" aria-label="Narrower jaws">−</button>
+          <button type="button" id="btn-jaw-dec" class="step-btn" title="Narrower (Q / [)"
+            aria-label="Narrower jaws">−</button>
           <div class="jaw-scale" id="jaw-scale"></div>
-          <button type="button" id="btn-jaw-inc" class="step-btn" title="Wider (E / ])" aria-label="Wider jaws">+</button>
+          <button type="button" id="btn-jaw-inc" class="step-btn" title="Wider (E / ])"
+            aria-label="Wider jaws">+</button>
         </div>
 
         <button type="button" id="btn-action" class="action-lever">
@@ -144,4 +150,5 @@
 
   <script src="game.js"></script>
 </body>
+
 </html>
